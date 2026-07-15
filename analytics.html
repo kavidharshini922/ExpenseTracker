@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ExpenseFlow | Analytics</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Chart.js -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+
+            <img src="images/logo.png" alt="Logo">
+
+            <h2>ExpenseFlow</h2>
+
+        </div>
+
+        <ul class="sidebar-menu">
+
+            <li>
+
+                <a href="dashboard.html">
+
+                    <i class="fa-solid fa-house"></i>
+
+                    Dashboard
+
+                </a>
+
+            </li>
+
+            <li>
+
+                <a href="expenses.html">
+
+                    <i class="fa-solid fa-wallet"></i>
+
+                    Expenses
+
+                </a>
+
+            </li>
+
+            <li>
+
+                <a href="budget.html">
+
+                    <i class="fa-solid fa-chart-column"></i>
+
+                    Budget
+
+                </a>
+
+            </li>
+
+            <li class="active">
+
+                <a href="analytics.html">
+
+                    <i class="fa-solid fa-chart-pie"></i>
+
+                    Analytics
+
+                </a>
+
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- Main Content -->
+
+    <main class="main-content">
+
+        <div class="budget-header">
+
+            <div>
+
+                <h1>Analytics Dashboard</h1>
+
+                <p>
+
+                    Analyze your spending patterns and financial performance.
+
+                </p>
+
+            </div>
+
+        </div>
+                <!--=========================================
+                ANALYTICS SUMMARY CARDS
+        ==========================================-->
+
+        <section class="summary-cards">
+
+            <div class="card">
+
+                <i class="fa-solid fa-money-bill-wave"></i>
+
+                <h3>Total Income</h3>
+
+                <h2 id="analyticsIncome">₹0</h2>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fa-solid fa-wallet"></i>
+
+                <h3>Total Expenses</h3>
+
+                <h2 id="analyticsExpense">₹0</h2>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fa-solid fa-piggy-bank"></i>
+
+                <h3>Total Savings</h3>
+
+                <h2 id="analyticsSavings">₹0</h2>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fa-solid fa-chart-line"></i>
+
+                <h3>Savings Rate</h3>
+
+                <h2 id="analyticsRate">0%</h2>
+
+            </div>
+
+        </section>
+                <!--=========================================
+                    ANALYTICS CHARTS
+        ==========================================-->
+
+        <section class="charts">
+
+            <!-- Expense by Category -->
+
+            <div class="chart-card">
+
+                <h3>Expense by Category</h3>
+
+                <canvas id="categoryChart"></canvas>
+
+            </div>
+
+            <!-- Monthly Expense Trend -->
+
+            <div class="chart-card">
+
+                <h3>Monthly Expense Trend</h3>
+
+                <canvas id="monthlyChart"></canvas>
+
+            </div>
+
+        </section>
+                <!--=========================================
+                    ANALYTICS INSIGHTS
+        ==========================================-->
+
+        <section class="budget-summary">
+
+            <div class="summary-box">
+
+                <h2>Financial Insights</h2>
+
+                <p>
+
+                    Your financial insights will be generated automatically
+                    based on your income, expenses, and budgets.
+
+                </p>
+
+                <div class="summary-list">
+
+                    <div class="summary-item">
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                        <span id="insight1">Monthly spending analysis</span>
+
+                    </div>
+
+                    <div class="summary-item">
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                        <span id="insight2">Top expense category</span>
+
+                    </div>
+
+                    <div class="summary-item">
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                        <span id="insight3">Savings performance</span>
+
+                    </div>
+
+                    <div class="summary-item">
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                        <span id="insight4">Budget utilization</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+            </main>
+
+</div>
+
+<script src="js/analytics.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ExpenseFlow | Expenses</title>
+
+    <!-- Google Font -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+
+            <img src="images/logo.png">
+
+            <h2>ExpenseFlow</h2>
+
+        </div>
+
+        <ul class="sidebar-menu">
+
+            <li>
+
+                <a href="dashboard.html">
+
+                    <i class="fa-solid fa-house"></i>
+
+                    Dashboard
+
+                </a>
+
+            </li>
+
+            <li class="active">
+
+                <a href="expenses.html">
+
+                    <i class="fa-solid fa-wallet"></i>
+
+                    Expenses
+
+                </a>
+
+            </li>
+
+            <li>
+
+                <a href="budget.html">
+
+                    <i class="fa-solid fa-chart-column"></i>
+
+                    Budget
+
+                </a>
+
+            </li>
+
+            <li>
+
+                <a href="analytics.html">
+
+                    <i class="fa-solid fa-chart-pie"></i>
+
+                    Analytics
+
+                </a>
+
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- Main Content -->
+
+    <main class="main-content">
+
+        <!-- Header -->
+
+        <div class="expense-header">
+
+            <div>
+
+                <h1>Expense Management</h1>
+
+                <p>Add, edit and manage all your expenses.</p>
+
+            </div>
+
+            <button class="addExpenseBtn">
+
+                <i class="fa-solid fa-plus"></i>
+
+                Add Expense
+
+            </button>
+
+        </div>
+
+        <!-- Search -->
+
+        <div class="search-section">
+
+            <div class="search-box">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="text"
+                    id="searchExpense"
+                    placeholder="Search expense...">
+
+            </div>
+
+        </div>
+
+        <!-- Expense Form -->
+
+        <div class="expense-form">
+
+            <h2>Add New Expense</h2>
+
+            <div class="form-grid">
+
+                <div>
+
+                    <label>Expense Name</label>
+
+                    <input
+                        type="text"
+                        id="expenseName">
+
+                </div>
+
+                <div>
+
+                    <label>Amount</label>
+
+                    <input
+                        type="number"
+                        id="expenseAmount">
+
+                </div>
+
+                <div>
+
+                    <label>Category</label>
+
+                    <select id="expenseCategory">
+
+                        <option>Food</option>
+
+                        <option>Shopping</option>
+
+                        <option>Travel</option>
+
+                        <option>Bills</option>
+
+                        <option>Health</option>
+
+                        <option>Entertainment</option>
+
+                        <option>Education</option>
+
+                        <option>Transport</option>
+
+                        <option>Others</option>
+
+                    </select>
+
+                </div>
+
+                <div>
+
+                    <label>Payment Method</label>
+
+                    <select id="paymentMethod">
+
+                        <option>Cash</option>
+
+                        <option>UPI</option>
+
+                        <option>Credit Card</option>
+
+                        <option>Debit Card</option>
+
+                        <option>Net Banking</option>
+
+                    </select>
+
+                </div>
+
+                <div>
+
+                    <label>Date</label>
+
+                    <input
+                        type="date"
+                        id="expenseDate">
+
+                </div>
+
+                <div>
+
+                    <label>Notes</label>
+
+                    <input
+                        type="text"
+                        id="expenseNote">
+
+                </div>
+
+            </div>
+
+            <button id="saveExpense">
+
+                Save Expense
+
+            </button>
+
+        </div>
+
+        <!-- Expense Table -->
+
+        <div class="expense-table">
+
+            <div class="table-header">
+
+                <h2>Recent Expenses</h2>
+
+            </div>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Category</th>
+
+                        <th>Expense</th>
+
+                        <th>Amount</th>
+
+                        <th>Date</th>
+
+                        <th>Payment</th>
+
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="expenseTableBody">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="js/expense.js"></script>
+
+</body>
+
+</html>

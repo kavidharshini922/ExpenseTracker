@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ExpenseFlow | Dashboard</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- ================= Sidebar ================= -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+
+            <img src="images/logo.png" alt="Logo">
+
+            <h2>ExpenseFlow</h2>
+
+        </div>
+
+        <ul class="sidebar-menu">
+
+            <li class="active">
+                <a href="dashboard.html">
+                    <i class="fa-solid fa-house"></i>
+                    Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="expenses.html">
+                    <i class="fa-solid fa-wallet"></i>
+                    Expenses
+                </a>
+            </li>
+
+            <li>
+                <a href="budget.html">
+                    <i class="fa-solid fa-chart-column"></i>
+                    Budget
+                </a>
+            </li>
+
+            <li>
+                <a href="analytics.html">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    Analytics
+                </a>
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- ================= Main ================= -->
+
+    <main class="main-content">
+
+        <header class="dashboard-header">
+
+            <div>
+
+                <h1>Welcome Back 👋</h1>
+
+                <p>Track your expenses and grow your savings.</p>
+
+            </div>
+
+            <div class="header-right">
+
+                <div class="currency-box">
+
+                    <label>Currency</label>
+
+                    <select id="currency">
+
+                        <option value="₹">INR ₹</option>
+                        <option value="$">USD $</option>
+                        <option value="€">EUR €</option>
+                        <option value="£">GBP £</option>
+                        <option value="¥">JPY ¥</option>
+
+                    </select>
+
+                </div>
+
+                <img src="images/user.png" class="user-image">
+
+            </div>
+
+        </header>
+
+       <!-- Summary Cards -->
+
+<section class="summary-cards">
+
+    <div class="card">
+
+        <i class="fa-solid fa-wallet"></i>
+
+        <h3>Total Balance</h3>
+
+        <h2 id="balanceAmount">₹0</h2>
+
+    </div>
+
+    <div class="card">
+
+        <i class="fa-solid fa-arrow-trend-up"></i>
+
+        <h3>Income</h3>
+
+        <h2 id="incomeAmount">₹0</h2>
+
+    </div>
+
+    <div class="card">
+
+        <i class="fa-solid fa-arrow-trend-down"></i>
+
+        <h3>Expenses</h3>
+
+        <h2 id="expenseAmount">₹0</h2>
+
+    </div>
+
+    <div class="card">
+
+        <i class="fa-solid fa-piggy-bank"></i>
+
+        <h3>Savings</h3>
+
+        <h2 id="savingAmount">₹0</h2>
+
+    </div>
+
+</section>
+
+        <!-- Charts -->
+
+        <section class="charts">
+
+            <div class="chart-card">
+
+                <h3>Monthly Expenses</h3>
+
+                <canvas id="expenseChart"></canvas>
+
+            </div>
+
+            <div class="chart-card">
+
+                <h3>Expense Categories</h3>
+
+                <canvas id="categoryChart"></canvas>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+<!--=========================================
+            FINANCE SETUP MODAL
+=========================================-->
+
+<div id="financeModal" class="finance-modal">
+
+    <div class="finance-box">
+
+        <h2>Welcome 👋</h2>
+
+        <p>Set up your finance details to get started.</p>
+
+        <div class="finance-input">
+
+            <label>Current Balance</label>
+
+            <input
+                type="number"
+                id="setupBalance"
+                placeholder="Enter your current balance">
+
+        </div>
+
+        <div class="finance-input">
+
+            <label>Monthly Income</label>
+
+            <input
+                type="number"
+                id="setupIncome"
+                placeholder="Enter your monthly income">
+
+        </div>
+
+        <div class="finance-input">
+
+            <label>Currency</label>
+
+            <select id="setupCurrency">
+
+                <option value="₹">Indian Rupee (₹)</option>
+
+                <option value="$">US Dollar ($)</option>
+
+                <option value="€">Euro (€)</option>
+
+                <option value="£">British Pound (£)</option>
+
+                <option value="¥">Japanese Yen (¥)</option>
+
+            </select>
+
+        </div>
+
+        <button id="saveFinance">
+
+            Save & Continue
+
+        </button>
+
+    </div>
+
+</div>
+
+<script src="js/dashboard.js"></script>
+
+</body>
+
+</html>

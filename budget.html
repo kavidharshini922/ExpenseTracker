@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ExpenseFlow | Budget</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+
+            <img src="images/logo.png" alt="Logo">
+
+            <h2>ExpenseFlow</h2>
+
+        </div>
+
+        <ul class="sidebar-menu">
+
+            <li>
+
+                <a href="dashboard.html">
+
+                    <i class="fa-solid fa-house"></i>
+
+                    Dashboard
+
+                </a>
+
+            </li>
+
+            <li>
+
+                <a href="expenses.html">
+
+                    <i class="fa-solid fa-wallet"></i>
+
+                    Expenses
+
+                </a>
+
+            </li>
+
+            <li class="active">
+
+                <a href="budget.html">
+
+                    <i class="fa-solid fa-chart-column"></i>
+
+                    Budget
+
+                </a>
+
+            </li>
+
+            <li>
+
+                <a href="analytics.html">
+
+                    <i class="fa-solid fa-chart-pie"></i>
+
+                    Analytics
+
+                </a>
+
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- Main Content -->
+
+    <main class="main-content">
+
+        <div class="budget-header">
+
+            <div>
+
+                <h1>Budget Planner</h1>
+
+                <p>Plan your monthly budget and track your spending efficiently.</p>
+
+            </div>
+
+        </div>
+                <!--=========================================
+                    BUDGET SUMMARY
+        ==========================================-->
+
+        <section class="summary-cards">
+
+            <div class="card">
+
+                <i class="fa-solid fa-sack-dollar"></i>
+
+                <h3>Total Budget</h3>
+
+                <h2 id="totalBudget">₹0</h2>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fa-solid fa-money-bill-trend-up"></i>
+
+                <h3>Amount Spent</h3>
+
+                <h2 id="spentBudget">₹0</h2>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fa-solid fa-wallet"></i>
+
+                <h3>Remaining Budget</h3>
+
+                <h2 id="remainingBudget">₹0</h2>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fa-solid fa-chart-pie"></i>
+
+                <h3>Budget Usage</h3>
+
+                <h2 id="budgetUsage">0%</h2>
+
+            </div>
+
+        </section>
+                <!--=========================================
+                    BUDGET FORM
+        ==========================================-->
+
+        <section class="budget-form">
+
+            <h2>Create Monthly Budget</h2>
+
+            <div class="budget-grid">
+
+                <!-- Budget Amount -->
+
+                <div>
+
+                    <label>Budget Amount</label>
+
+                    <input
+                        type="number"
+                        id="budgetAmount"
+                        placeholder="Enter Budget Amount">
+
+                </div>
+
+                <!-- Category -->
+
+                <div>
+
+                    <label>Category</label>
+
+                    <select id="budgetCategory">
+
+                        <option value="">Select Category</option>
+
+                        <option>Food</option>
+
+                        <option>Shopping</option>
+
+                        <option>Travel</option>
+
+                        <option>Bills</option>
+
+                        <option>Health</option>
+
+                        <option>Entertainment</option>
+
+                        <option>Education</option>
+
+                        <option>Transport</option>
+
+                        <option>Others</option>
+
+                    </select>
+
+                </div>
+
+                <!-- Month -->
+
+                <div>
+
+                    <label>Budget Month</label>
+
+                    <input
+                        type="month"
+                        id="budgetMonth">
+
+                </div>
+
+                <!-- Alert Percentage -->
+
+                <div>
+
+                    <label>Budget Alert (%)</label>
+
+                    <select id="budgetAlert">
+
+                        <option>50%</option>
+
+                        <option>70%</option>
+
+                        <option selected>80%</option>
+
+                        <option>90%</option>
+
+                        <option>100%</option>
+
+                    </select>
+
+                </div>
+
+                <!-- Notes -->
+
+                <div style="grid-column:1 / -1;">
+
+                    <label>Notes</label>
+
+                    <textarea
+                        id="budgetNote"
+                        rows="4"
+                        placeholder="Write any notes about this budget..."></textarea>
+
+                </div>
+
+            </div>
+
+            <button id="saveBudget">
+
+                <i class="fa-solid fa-floppy-disk"></i>
+
+                Save Budget
+
+            </button>
+
+        </section>
+                <!--=========================================
+                    BUDGET HISTORY
+        ==========================================-->
+
+        <section class="budget-table">
+
+            <div class="table-header">
+
+                <h2>Budget History</h2>
+
+            </div>
+
+            <div class="table-responsive">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Category</th>
+
+                            <th>Budget</th>
+
+                            <th>Spent</th>
+
+                            <th>Remaining</th>
+
+                            <th>Progress</th>
+
+                            <th>Status</th>
+
+                            <th>Month</th>
+
+                            <th>Actions</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="budgetTableBody">
+
+                        <!-- Budget records will appear here -->
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+                <!--=========================================
+                MONTHLY BUDGET SUMMARY
+        ==========================================-->
+
+        <section class="budget-summary">
+
+            <div class="summary-box">
+
+                <h2>Monthly Budget Summary</h2>
+
+                <p>
+
+                    Manage your monthly budget efficiently by setting category-wise limits.
+                    Monitor your spending, identify overspending, and maintain healthy
+                    financial habits throughout the month.
+
+                </p>
+
+                <div class="summary-list">
+
+                    <div class="summary-item">
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                        <span>Track category-wise spending</span>
+
+                    </div>
+
+                    <div class="summary-item">
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                        <span>Receive budget limit alerts</span>
+
+                    </div>
+
+                    <div class="summary-item">
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                        <span>View remaining budget instantly</span>
+
+                    </div>
+
+                    <div class="summary-item">
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                        <span>Analyze monthly financial performance</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="js/budget.js"></script>
+
+</body>
+
+</html>
